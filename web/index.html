@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AoC Studio</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='14'>★</text></svg>">
+  <link rel="stylesheet" href="/static/styles.css?v=0.1">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="brand">AoC<span>Studio</span></div>
+    <div class="year-row">
+      <select id="year-select" title="Year"></select>
+      <span id="star-total" title="Stars this year"></span>
+    </div>
+    <div id="user-line" class="muted small"></div>
+    <ul id="day-list"></ul>
+    <button id="settings-btn" class="ghost">⚙ Settings</button>
+  </aside>
+
+  <main id="center">
+    <header id="editor-header">
+      <span id="file-title">No day open</span>
+      <span id="save-state" class="muted small"></span>
+      <span id="problems" class="small"></span>
+      <span class="spacer"></span>
+      <select id="lang-select" title="Language"></select>
+      <button id="format-btn" class="small" title="Format document (Shift+Alt+F)">Format</button>
+    </header>
+    <div id="editor"></div>
+    <div class="splitter h" id="split-output" title="Drag to resize"></div>
+    <section id="output">
+      <div class="toolbar">
+        <button id="run1" class="primary" title="Run part 1 on your puzzle input">▶ Part 1 <kbd>F5</kbd></button>
+        <button id="run2" class="primary" title="Run part 2 on your puzzle input">▶ Part 2 <kbd>F6</kbd></button>
+        <button id="run-tests" title="Run both parts on the examples from the Tests tab">🧪 Tests <kbd>F7</kbd></button>
+        <button id="stop" disabled>■ Stop</button>
+        <span class="spacer"></span>
+        <span id="run-state" class="muted small"></span>
+        <button id="clear-log" class="ghost small">Clear</button>
+      </div>
+      <div id="log"><div class="log-empty muted">Output and results appear here. F5 runs part 1, F6 part 2, F7 the example tests.</div></div>
+    </section>
+  </main>
+
+  <div class="splitter v" id="split-right" title="Drag to resize"></div>
+
+  <section id="right">
+    <nav class="tabs">
+      <button data-tab="puzzle">Puzzle</button>
+      <button data-tab="input">Input</button>
+      <button data-tab="tests">Tests</button>
+    </nav>
+    <div id="tab-puzzle" class="tab"></div>
+    <div id="tab-input" class="tab"></div>
+    <div id="tab-tests" class="tab"></div>
+  </section>
+</div>
+
+<dialog id="settings">
+  <form id="settings-form">
+    <h2>Settings</h2>
+    <label>Session cookie
+      <input type="password" name="session" autocomplete="off" spellcheck="false">
+    </label>
+    <p class="help">Log in on adventofcode.com, press F12 → Application (Chrome/Edge) or Storage (Firefox)
+      → Cookies → https://adventofcode.com, and copy the value of <code>session</code>.
+      It is stored only on this computer, in <code id="config-path"></code>. Cookies last about a month.</p>
+    <label class="check"><input type="checkbox" name="clear_session"> Remove the saved cookie</label>
+    <label>Contact for the User-Agent header
+      <input name="contact" placeholder="e.g. your GitHub profile URL or email" spellcheck="false">
+    </label>
+    <p class="help">Advent of Code asks automated tools to say who runs them, so the site owner can reach you if something misbehaves.</p>
+    <label>Python interpreter for running solutions
+      <input name="python_path" placeholder="leave empty to use the IDE's own Python" spellcheck="false">
+    </label>
+    <label>Run timeout (seconds)
+      <input type="number" name="timeout" min="1" max="3600">
+    </label>
+    <div class="row">
+      <button type="button" id="test-conn">Test connection</button>
+      <span id="conn-result" class="small"></span>
+      <span class="spacer"></span>
+      <button type="button" id="settings-cancel" class="ghost">Cancel</button>
+      <button type="submit" class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+<script src="/static/app.js?v=0.1"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# --- Personal data: never publish ---------------------------------------------------------
+# Your solutions
+solutions/
+# Example tests (contain examples copied from the puzzle text)
+tests/
+# Downloaded inputs - Advent of Code asks that inputs and puzzle texts are not published
+inputs/
+# Cached puzzle texts and your submitted answers
+cache/
+# The session cookie lives outside the project (%APPDATA%\AocStudio\config.toml).
+# These patterns only guard against a config file copied in here by mistake.
+config.toml
+*.env
+.env*
+
+# --- Local tooling -------------------------------------------------------------------------
+.claude/
+.vscode/
+.idea/
+.ruff_cache/
+__pycache__/
+*.pyc
+*.tmp
+.venv/
+venv/
